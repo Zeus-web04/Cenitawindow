@@ -42,6 +42,8 @@ body::after {
     to { transform: scale(1.2); opacity: 0.8; }
 }
 
+
+
 /* =============================== */
 /* LOADING SCREEN */
 /* =============================== */
@@ -56,7 +58,7 @@ body::after {
 }
 
 #loader h1 {
-    font-size: 2.5rem;
+    font-size: 2.5rem; 
     color: #ff00ff;
     text-shadow: 0 0 10px #ff00ff, 0 0 30px #ff00ff;
     animation: flicker 1s infinite alternate;
@@ -189,160 +191,120 @@ section {
 /* LEVEL CARD / ENEMY FACE */
 /* =============================== */
 .level-card {
-    background: rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.8);
     border: 2px solid #00f0ff;
     border-radius: 20px;
-    padding: 40px;
+    padding: 30px;
     text-align: center;
     backdrop-filter: blur(12px);
     box-shadow: 0 0 30px #00f0ff;
     transition: 0.4s ease;
+
+    /* --- SUITABLE RECTANGLE FIX --- */
+    width: 90%;             /* Responsive width */
+    max-width: 700px;       /* Limits how wide it gets on PC */
+    min-height: 400px;      /* Minimum height, but can grow if needed */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    gap: 15px;              /* Perfect spacing between items */
+    margin: 0 auto;
+    overflow: visible;      /* Prevents clipping */
 }
 
-.level-card:hover { transform: scale(1.05); box-shadow: 0 0 50px #ff00ff; }
+.level-card:hover { 
+    transform: scale(1.03); /* Slightly less zoom for wide cards */
+    box-shadow: 0 0 50px #ff00ff; 
+}
+
+/* Ensure headings and text stay on one line or wrap nicely */
+.level-card h2 {
+    font-size: 2rem;
+    margin: 10px 0;
+}
+
+.level-card p {
+    font-size: 1.1rem;
+    margin: 5px 0;
+}
 
 /* ------------------------------- */
-/* PURE CSS ENEMY FACES (All Levels) */
+/* RESPONSIVE IMAGES & FACES */
 /* ------------------------------- */
-.enemy-face {
-    width: 150px;
-    height: 150px;
+.enemy-face, .boss-face {
+    /* Use relative units for responsiveness */
+    width: 20vw;           /* Scales based on 20% of the screen width */
+    height: 20vw;          /* Keeps height equal to width for a perfect circle */
+    
+    /* Set min/max limits so it doesn't get too tiny or too huge */
+    max-width: 150px;
+    max-height: 150px;
+    min-width: 100px;
+    min-height: 100px;
+
     border-radius: 50%;
     position: relative;
-    margin: 0 auto 20px;
+    margin: 0 auto 15px;
     overflow: hidden;
+    
+    /* CRITICAL FOR RESPONSIVE IMAGES */
+    object-fit: cover;     /* Crops image to fill circle without stretching */
+    display: block;        /* Removes inline spacing issues */
+    flex-shrink: 0;        /* Prevents the rectangle from squishing the circle */
+    
     animation: flickerFace 1.2s infinite alternate;
 }
 
-/* Eyes & Mouth Base */
-.enemy-face::before, .enemy-face::after { content: ""; position: absolute; border-radius: 50%; }
-.enemy-face .mouth { position: absolute; border-radius: 3px; }
-
-/* Level 1: Script Kiddie */
-.enemy-face.level1 {
-    background: radial-gradient(circle at 50% 50%, #0ff 0%, #002 80%);
-    border: 3px solid #00ffff;
-    box-shadow: 0 0 20px #00ffff inset, 0 0 30px #0ff;
-}
-.enemy-face.level1::before { top: 40px; left: 35px; width: 18px; height: 18px; background: #ff00ff; box-shadow:0 0 10px #ff00ff,0 0 20px #ff00ff;}
-.enemy-face.level1::after  { top: 40px; right: 35px; width: 18px; height: 18px; background: #ff00ff; box-shadow:0 0 10px #ff00ff,0 0 20px #ff00ff;}
-.enemy-face.level1 .mouth { bottom: 30px; left: 30%; width: 40%; height: 6px; background: linear-gradient(90deg,#0ff,#00ffff); box-shadow:0 0 10px #0ff,0 0 20px #00ffff; }
-
-/* Level 2: Cyber Thug */
-.enemy-face.level2 {
-    background: radial-gradient(circle at 50% 50%, #ff0 0%, #552 80%);
-    border: 3px solid #ffff00;
-    box-shadow:0 0 20px #ffff00 inset,0 0 30px #ff0;
-}
-.enemy-face.level2::before { top: 40px; left: 38px; width: 20px; height: 20px; background: #ff0055; box-shadow:0 0 15px #ff0055,0 0 30px #ff00ff; }
-.enemy-face.level2::after  { top: 40px; right: 38px; width: 20px; height: 20px; background: #ff0055; box-shadow:0 0 15px #ff0055,0 0 30px #ff00ff; }
-.enemy-face.level2 .mouth { bottom: 30px; left: 25%; width: 50%; height: 8px; background: linear-gradient(90deg,#ff0,#ff0a); box-shadow:0 0 12px #ff0,0 0 25px #ff0; }
-
-/* Level 3: Drone Unit */
-.enemy-face.level3 {
-    background: radial-gradient(circle at 50% 50%, #0f0 0%, #033 80%);
-    border: 3px solid #00ff00;
-    box-shadow:0 0 20px #0f0 inset,0 0 30px #0f0;
-}
-.enemy-face.level3::before { top: 40px; left: 32px; width: 22px; height: 22px; background: #ff00ff; box-shadow:0 0 15px #ff00ff,0 0 30px #ff00ff; }
-.enemy-face.level3::after  { top: 40px; right: 32px; width: 22px; height: 22px; background: #ff00ff; box-shadow:0 0 15px #ff00ff,0 0 30px #ff00ff; }
-.enemy-face.level3 .mouth { bottom: 25px; left: 25%; width: 50%; height: 4px; background: linear-gradient(90deg,#0f0,#00ff00); box-shadow:0 0 10px #0f0,0 0 20px #00ff00; }
-
-/* Level 4: Kill Bot */
-.enemy-face.level4 {
-    background: radial-gradient(circle at 50% 50%, #f0f 0%, #330055 80%);
-    border: 3px solid #ff00ff;
-    box-shadow:0 0 20px #ff00ff inset,0 0 30px #f0f;
-}
-.enemy-face.level4::before { top: 42px; left: 35px; width: 20px; height: 20px; background: #00ffff; box-shadow:0 0 15px #00ffff,0 0 30px #0ff; }
-.enemy-face.level4::after  { top: 42px; right: 35px; width: 20px; height: 20px; background: #00ffff; box-shadow:0 0 15px #00ffff,0 0 30px #0ff; }
-.enemy-face.level4 .mouth { bottom: 28px; left: 30%; width: 40%; height: 6px; background: linear-gradient(90deg,#ff0,#ff0a); box-shadow:0 0 10px #ff0,0 0 20px #ff0; }
-
-/* Boss: OMEGA-X */
+/* Adjust the Boss Face specifically if needed */
 .boss-face {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    position: relative;
-    margin: 0 auto 20px;
-    background: radial-gradient(circle at 50% 50%, #ff0000 0%, #330000 80%);
-    border: 4px solid red;
-    box-shadow: 0 0 40px red inset,0 0 60px #ff0000;
-    overflow: hidden;
-    animation: flickerFace 1s infinite alternate;
+    max-width: 180px;
+    max-height: 180px;
 }
-
-.boss-face::before, .boss-face::after {
-    content: "";
-    position: absolute;
-    top: 50px;
-    width: 28px;
-    height: 28px;
-    background: #00ffff;
-    border-radius: 50%;
-    box-shadow:0 0 25px #00ffff,0 0 50px #0ff;
-}
-
-.boss-face::before { left: 50px; }
-.boss-face::after  { right: 50px; }
-.boss-face .mouth { position: absolute; bottom: 35px; left: 20%; width: 60%; height: 10px; background: linear-gradient(90deg,#ff0,#ff0a); border-radius:5px; box-shadow:0 0 20px #ff0,0 0 40px #ff0; }
-
-/* Face Flicker Animation */
-@keyframes flickerFace {
-    0% { transform: scale(1) rotate(0deg); opacity: 0.85; }
-    25% { transform: scale(1.02) rotate(1deg); opacity: 0.9; }
-    50% { transform: scale(0.98) rotate(-1deg); opacity: 0.88; }
-    75% { transform: scale(1.01) rotate(0.5deg); opacity: 0.92; }
-    100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
-}
-
 /* =============================== */
-/* BUTTONS */
+/* BUTTONS - RESTORED DESIGN */
 /* =============================== */
 .start-btn {
-    margin-top: 20px;
-    padding: 12px 25px;
-    border: none;
+    margin-top: 15px;
+    padding: 12px 30px;
+    border: 2px solid #00f0ff; /* Added border for extra glow */
     background: #00f0ff;
     color: black;
-    font-family: Orbitron;
-    font-weight: bold;
-    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 5px;
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    
+    /* Ensure it's not squished by the flexbox */
+    flex-shrink: 0;
+    min-width: 180px;
+    position: relative;
+    z-index: 10;
 }
 
 .start-btn:hover {
     background: #ff00ff;
+    border-color: #ff00ff;
     color: white;
-    box-shadow: 0 0 20px #ff00ff;
+    box-shadow: 0 0 25px #ff00ff;
+    transform: translateY(-2px);
 }
 
+/* Specific Boss Button Fix */
 .boss-btn {
-    background: red;
+    background: #ff0055;
+    border-color: #ff0055;
     color: white;
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
 }
 
 .boss-btn:hover {
-    background: darkred;
-    box-shadow: 0 0 25px red;
-}
-
-/* =============================== */
-/* RESPONSIVE GRID / BOSS HEALTH */
-/* =============================== */
-.boss-health {
-    width: 100%;
-    height: 20px;
-    background: rgba(255,0,0,0.2);
-    margin-top: 20px;
-    border: 1px solid red;
-}
-
-#boss-health-bar {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, red, darkred);
-    box-shadow: 0 0 20px red;
-    transition: width 2s ease;
+    background: red;
+    border-color: red;
+    box-shadow: 0 0 30px red;
 }
